@@ -1,0 +1,1031 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kopi Ruang — Specialty Coffee Shop | Nikmati Kopi Lokal Terbaik</title>
+  <meta name="description" content="Kopi Ruang adalah specialty coffee shop dengan biji kopi lokal berkualitas, suasana cozy untuk kerja & hangout. Rating 4.8★ | 200+ customer/hari. Kunjungi kami sekarang." />
+  <meta name="keywords" content="kopi ruang, specialty coffee, coffee shop, kopi lokal, espresso, manual brew, cafe cozy, remote work cafe" />
+  <meta name="robots" content="index, follow" />
+  <meta property="og:title" content="Kopi Ruang — Specialty Coffee Shop" />
+  <meta property="og:description" content="Biji kopi lokal berkualitas. Suasana nyaman untuk kerja & hangout. WiFi cepat. Rating 4.8★ Google." />
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="id_ID" />
+  <link rel="canonical" href="https://kopируang.id" />
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Jost:wght@300;400;500&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --green-deep:   #1a3830;
+      --green-dark:   #122a23;
+      --green-mid:    #254f43;
+      --green-light:  #2e6354;
+      --gold:         #b99a6a;
+      --gold-light:   #d4b88a;
+      --gold-pale:    #f0e4cc;
+      --cream:        #faf6ef;
+      --cream-dark:   #f0e9dc;
+      --text-dark:    #1a1a1a;
+      --text-mid:     #4a4a4a;
+      --text-light:   #888;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Jost', sans-serif;
+      background: var(--cream);
+      color: var(--text-dark);
+      overflow-x: hidden;
+    }
+
+    /* ── NOISE TEXTURE OVERLAY ── */
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.03'/%3E%3C/svg%3E");
+      pointer-events: none;
+      z-index: 9999;
+      opacity: 0.4;
+    }
+
+    /* ── NAVBAR ── */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 1.4rem 4rem;
+      background: transparent;
+      transition: background 0.4s, backdrop-filter 0.4s;
+    }
+    nav.scrolled {
+      background: rgba(26, 56, 48, 0.92);
+      backdrop-filter: blur(12px);
+    }
+    .nav-logo {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.5rem;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      color: var(--gold-light);
+      text-decoration: none;
+      text-transform: uppercase;
+    }
+    .nav-links { display: flex; gap: 2.5rem; list-style: none; }
+    .nav-links a {
+      font-size: 0.75rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--gold-pale);
+      text-decoration: none;
+      opacity: 0.8;
+      transition: opacity 0.2s;
+    }
+    .nav-links a:hover { opacity: 1; }
+    .nav-cta {
+      font-size: 0.72rem;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--green-dark);
+      background: var(--gold);
+      padding: 0.6rem 1.4rem;
+      text-decoration: none;
+      transition: background 0.2s;
+    }
+    .nav-cta:hover { background: var(--gold-light); }
+
+    /* ── HERO ── */
+    #hero {
+      min-height: 100vh;
+      background: var(--green-dark);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    /* Radial glow */
+    #hero::after {
+      content: '';
+      position: absolute;
+      width: 700px; height: 700px;
+      background: radial-gradient(circle, rgba(185,154,106,0.12) 0%, transparent 70%);
+      top: 50%; left: 50%;
+      transform: translate(-50%, -50%);
+      pointer-events: none;
+    }
+
+    /* Decorative circles */
+    .hero-deco {
+      position: absolute;
+      border-radius: 50%;
+      border: 1px solid rgba(185,154,106,0.12);
+    }
+    .hero-deco-1 { width: 600px; height: 600px; top: 50%; left: 50%; transform: translate(-50%,-50%); }
+    .hero-deco-2 { width: 850px; height: 850px; top: 50%; left: 50%; transform: translate(-50%,-50%); }
+    .hero-deco-3 { width: 1100px; height: 1100px; top: 50%; left: 50%; transform: translate(-50%,-50%); }
+
+    .hero-content {
+      text-align: center;
+      position: relative;
+      z-index: 2;
+      padding: 2rem;
+      animation: fadeUp 1.2s ease both;
+    }
+
+    .hero-eyebrow {
+      font-size: 0.7rem;
+      letter-spacing: 0.28em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 2rem;
+      opacity: 0;
+      animation: fadeUp 0.9s 0.3s ease both;
+    }
+
+    .hero-logo-icon {
+      width: 110px;
+      margin: 0 auto 2rem;
+      opacity: 0;
+      animation: fadeUp 0.9s 0.5s ease both;
+    }
+
+    .hero-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(3.5rem, 8vw, 6.5rem);
+      font-weight: 300;
+      color: var(--gold-pale);
+      line-height: 1.05;
+      letter-spacing: 0.06em;
+      margin-bottom: 0.3rem;
+      opacity: 0;
+      animation: fadeUp 0.9s 0.7s ease both;
+    }
+
+    .hero-title em {
+      font-style: italic;
+      color: var(--gold-light);
+    }
+
+    .hero-sub {
+      font-size: 0.72rem;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      color: var(--gold);
+      opacity: 0.7;
+      margin-bottom: 2.5rem;
+      animation: fadeUp 0.9s 0.9s ease both;
+      opacity: 0;
+    }
+
+    .hero-desc {
+      font-size: 1rem;
+      font-weight: 300;
+      color: rgba(240,228,204,0.75);
+      max-width: 500px;
+      margin: 0 auto 3rem;
+      line-height: 1.9;
+      opacity: 0;
+      animation: fadeUp 0.9s 1.1s ease both;
+    }
+
+    .hero-actions {
+      display: flex;
+      gap: 1.2rem;
+      justify-content: center;
+      flex-wrap: wrap;
+      opacity: 0;
+      animation: fadeUp 0.9s 1.3s ease both;
+    }
+
+    .btn-primary {
+      background: var(--gold);
+      color: var(--green-dark);
+      padding: 0.85rem 2.2rem;
+      font-size: 0.72rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      text-decoration: none;
+      font-family: 'Jost', sans-serif;
+      font-weight: 500;
+      transition: background 0.25s, transform 0.2s;
+    }
+    .btn-primary:hover { background: var(--gold-light); transform: translateY(-2px); }
+
+    .btn-outline {
+      border: 1px solid rgba(185,154,106,0.5);
+      color: var(--gold-pale);
+      padding: 0.85rem 2.2rem;
+      font-size: 0.72rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      text-decoration: none;
+      font-family: 'Jost', sans-serif;
+      font-weight: 400;
+      transition: border-color 0.25s, color 0.25s;
+    }
+    .btn-outline:hover { border-color: var(--gold); color: var(--gold-light); }
+
+    .hero-scroll {
+      position: absolute;
+      bottom: 2.5rem;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.5rem;
+      color: rgba(185,154,106,0.5);
+      font-size: 0.6rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      animation: fadeIn 1s 2s ease both;
+      opacity: 0;
+    }
+    .hero-scroll span { display: block; width: 1px; height: 50px; background: linear-gradient(to bottom, rgba(185,154,106,0.5), transparent); animation: scrollLine 2s 2s infinite; }
+
+    /* ── STATS STRIP ── */
+    #stats {
+      background: var(--green-mid);
+      padding: 2.5rem 4rem;
+      display: flex;
+      justify-content: center;
+      gap: 5rem;
+      flex-wrap: wrap;
+    }
+    .stat-item { text-align: center; }
+    .stat-num {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 2.8rem;
+      font-weight: 500;
+      color: var(--gold-light);
+      line-height: 1;
+    }
+    .stat-label {
+      font-size: 0.68rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: rgba(240,228,204,0.6);
+      margin-top: 0.4rem;
+    }
+
+    /* ── SECTIONS COMMON ── */
+    section { padding: 7rem 4rem; }
+    .section-label {
+      font-size: 0.65rem;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 1rem;
+    }
+    .section-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(2.2rem, 4vw, 3.4rem);
+      font-weight: 400;
+      line-height: 1.2;
+      color: var(--green-dark);
+    }
+    .section-title em { font-style: italic; color: var(--green-light); }
+
+    /* ── ABOUT ── */
+    #about {
+      background: var(--cream);
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6rem;
+      align-items: center;
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 7rem 4rem;
+    }
+    .about-visual {
+      position: relative;
+    }
+    .about-card {
+      background: var(--green-dark);
+      padding: 4rem 3rem;
+      position: relative;
+      overflow: hidden;
+    }
+    .about-card::before {
+      content: '"';
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 14rem;
+      color: rgba(185,154,106,0.08);
+      position: absolute;
+      top: -2rem;
+      left: 1rem;
+      line-height: 1;
+      pointer-events: none;
+    }
+    .about-quote {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.6rem;
+      font-weight: 300;
+      font-style: italic;
+      color: var(--gold-pale);
+      line-height: 1.7;
+      position: relative;
+      z-index: 1;
+    }
+    .about-quote-author {
+      margin-top: 1.5rem;
+      font-size: 0.65rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--gold);
+      position: relative;
+      z-index: 1;
+    }
+    .about-deco-line {
+      width: 60px;
+      height: 1px;
+      background: var(--gold);
+      margin: 2rem 0;
+    }
+    .about-text p {
+      font-size: 0.95rem;
+      line-height: 1.9;
+      color: var(--text-mid);
+      font-weight: 300;
+      margin-bottom: 1.2rem;
+    }
+    .about-values {
+      display: flex;
+      gap: 2rem;
+      margin-top: 2rem;
+      flex-wrap: wrap;
+    }
+    .about-value {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      font-size: 0.75rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--green-light);
+    }
+    .about-value::before {
+      content: '';
+      width: 20px; height: 1px;
+      background: var(--gold);
+    }
+
+    /* ── MENU ── */
+    #menu {
+      background: var(--green-dark);
+      text-align: center;
+    }
+    #menu .section-title { color: var(--gold-pale); }
+    #menu .section-title em { color: var(--gold-light); }
+    .menu-desc {
+      font-size: 0.9rem;
+      color: rgba(240,228,204,0.6);
+      font-weight: 300;
+      max-width: 500px;
+      margin: 1.2rem auto 4rem;
+      line-height: 1.8;
+    }
+    .menu-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 2px;
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+    .menu-card {
+      background: var(--green-mid);
+      padding: 3rem 2.5rem;
+      text-align: left;
+      transition: background 0.3s;
+      position: relative;
+      overflow: hidden;
+    }
+    .menu-card:hover { background: var(--green-light); }
+    .menu-card::after {
+      content: '';
+      position: absolute;
+      bottom: 0; left: 0;
+      width: 100%; height: 2px;
+      background: linear-gradient(to right, var(--gold), transparent);
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform 0.4s;
+    }
+    .menu-card:hover::after { transform: scaleX(1); }
+    .menu-icon {
+      font-size: 2rem;
+      margin-bottom: 1.5rem;
+      display: block;
+    }
+    .menu-cat {
+      font-size: 0.6rem;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 0.8rem;
+    }
+    .menu-name {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.6rem;
+      font-weight: 400;
+      color: var(--gold-pale);
+      margin-bottom: 1rem;
+      line-height: 1.2;
+    }
+    .menu-items {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+    }
+    .menu-items li {
+      font-size: 0.82rem;
+      color: rgba(240,228,204,0.65);
+      font-weight: 300;
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+    }
+    .menu-items li::before {
+      content: '';
+      width: 12px; height: 1px;
+      background: var(--gold);
+      flex-shrink: 0;
+    }
+
+    /* ── EXPERIENCE / WHY ── */
+    #experience {
+      background: var(--cream-dark);
+      max-width: 100%;
+    }
+    .experience-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1fr 1.2fr;
+      gap: 6rem;
+      align-items: start;
+    }
+    .exp-sticky { position: sticky; top: 8rem; }
+    .exp-features { display: flex; flex-direction: column; gap: 0; }
+    .exp-feature {
+      padding: 2.5rem 0;
+      border-bottom: 1px solid rgba(185,154,106,0.15);
+      display: grid;
+      grid-template-columns: 3rem 1fr;
+      gap: 1.5rem;
+      align-items: start;
+      transition: padding-left 0.3s;
+    }
+    .exp-feature:hover { padding-left: 0.5rem; }
+    .exp-num {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 0.85rem;
+      color: var(--gold);
+      margin-top: 0.3rem;
+      letter-spacing: 0.05em;
+    }
+    .exp-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.4rem;
+      font-weight: 500;
+      color: var(--green-dark);
+      margin-bottom: 0.6rem;
+    }
+    .exp-text {
+      font-size: 0.88rem;
+      line-height: 1.8;
+      color: var(--text-mid);
+      font-weight: 300;
+    }
+
+    /* ── TESTIMONIALS ── */
+    #testimonials {
+      background: var(--green-dark);
+      text-align: center;
+    }
+    #testimonials .section-title { color: var(--gold-pale); }
+    .testi-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.5rem;
+      max-width: 1100px;
+      margin: 3.5rem auto 0;
+    }
+    .testi-card {
+      background: rgba(255,255,255,0.04);
+      border: 1px solid rgba(185,154,106,0.15);
+      padding: 2.5rem;
+      text-align: left;
+      transition: border-color 0.3s, background 0.3s;
+    }
+    .testi-card:hover {
+      border-color: rgba(185,154,106,0.4);
+      background: rgba(255,255,255,0.07);
+    }
+    .testi-stars {
+      color: var(--gold);
+      font-size: 0.75rem;
+      letter-spacing: 0.1em;
+      margin-bottom: 1.2rem;
+    }
+    .testi-text {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.1rem;
+      font-style: italic;
+      color: var(--gold-pale);
+      line-height: 1.8;
+      margin-bottom: 1.5rem;
+    }
+    .testi-author {
+      font-size: 0.68rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--gold);
+    }
+    .testi-role {
+      font-size: 0.65rem;
+      color: rgba(240,228,204,0.4);
+      margin-top: 0.2rem;
+    }
+
+    /* ── CTA ── */
+    #cta {
+      background: var(--gold);
+      text-align: center;
+      padding: 6rem 4rem;
+    }
+    #cta .section-label { color: var(--green-dark); opacity: 0.6; }
+    #cta .section-title { color: var(--green-dark); }
+    #cta .section-title em { color: var(--green-light); }
+    .cta-sub {
+      font-size: 0.9rem;
+      color: var(--green-dark);
+      opacity: 0.7;
+      max-width: 480px;
+      margin: 1rem auto 2.5rem;
+      line-height: 1.8;
+      font-weight: 300;
+    }
+    .cta-buttons { display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; }
+    .btn-dark {
+      background: var(--green-dark);
+      color: var(--gold-pale);
+      padding: 0.9rem 2.4rem;
+      font-size: 0.72rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      text-decoration: none;
+      font-family: 'Jost', sans-serif;
+      transition: background 0.2s;
+    }
+    .btn-dark:hover { background: var(--green-mid); }
+    .btn-ghost-dark {
+      border: 1.5px solid var(--green-dark);
+      color: var(--green-dark);
+      padding: 0.9rem 2.4rem;
+      font-size: 0.72rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      text-decoration: none;
+      font-family: 'Jost', sans-serif;
+      transition: background 0.2s, color 0.2s;
+    }
+    .btn-ghost-dark:hover { background: var(--green-dark); color: var(--gold-pale); }
+
+    /* ── FOOTER ── */
+    footer {
+      background: var(--green-dark);
+      padding: 4rem;
+      display: grid;
+      grid-template-columns: 1.5fr 1fr 1fr 1fr;
+      gap: 3rem;
+    }
+    .footer-brand .nav-logo { font-size: 1.6rem; display: block; margin-bottom: 0.3rem; }
+    .footer-tagline {
+      font-size: 0.7rem;
+      letter-spacing: 0.15em;
+      color: rgba(185,154,106,0.5);
+      text-transform: uppercase;
+      margin-bottom: 1.2rem;
+    }
+    .footer-about {
+      font-size: 0.82rem;
+      color: rgba(240,228,204,0.45);
+      line-height: 1.8;
+      font-weight: 300;
+    }
+    .footer-col h4 {
+      font-size: 0.62rem;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 1.2rem;
+    }
+    .footer-col ul { list-style: none; display: flex; flex-direction: column; gap: 0.6rem; }
+    .footer-col ul li a, .footer-col ul li {
+      font-size: 0.82rem;
+      color: rgba(240,228,204,0.5);
+      text-decoration: none;
+      font-weight: 300;
+      transition: color 0.2s;
+    }
+    .footer-col ul li a:hover { color: var(--gold-light); }
+    .footer-bottom {
+      background: var(--green-dark);
+      border-top: 1px solid rgba(185,154,106,0.1);
+      padding: 1.5rem 4rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .footer-bottom p {
+      font-size: 0.68rem;
+      color: rgba(240,228,204,0.3);
+      letter-spacing: 0.05em;
+    }
+
+    /* ── ANIMATIONS ── */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(28px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to   { opacity: 1; }
+    }
+    @keyframes scrollLine {
+      0%   { opacity: 0; transform: scaleY(0); transform-origin: top; }
+      50%  { opacity: 1; transform: scaleY(1); transform-origin: top; }
+      100% { opacity: 0; transform: scaleY(1); transform-origin: bottom; }
+    }
+
+    /* Scroll reveal */
+    .reveal {
+      opacity: 0;
+      transform: translateY(30px);
+      transition: opacity 0.8s ease, transform 0.8s ease;
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    .reveal-delay-1 { transition-delay: 0.1s; }
+    .reveal-delay-2 { transition-delay: 0.2s; }
+    .reveal-delay-3 { transition-delay: 0.3s; }
+    .reveal-delay-4 { transition-delay: 0.4s; }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 900px) {
+      nav { padding: 1.2rem 1.5rem; }
+      .nav-links { display: none; }
+      #about, .experience-inner { grid-template-columns: 1fr; gap: 3rem; }
+      .menu-grid, .testi-grid { grid-template-columns: 1fr; }
+      footer { grid-template-columns: 1fr 1fr; }
+      section, #about { padding: 5rem 1.5rem; }
+      #stats { padding: 2rem 1.5rem; gap: 2rem; }
+    }
+  </style>
+
+  <!-- Schema.org structured data -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "CafeOrCoffeeShop",
+    "name": "Kopi Ruang",
+    "description": "Specialty coffee shop dengan biji kopi lokal berkualitas, suasana cozy untuk kerja dan hangout.",
+    "aggregateRating": {
+      "@type": "AggregateRating",
+      "ratingValue": "4.8",
+      "reviewCount": "200"
+    },
+    "servesCuisine": ["Coffee", "Pastry"],
+    "priceRange": "Rp 25.000 - Rp 65.000"
+  }
+  </script>
+</head>
+
+<body>
+
+  <!-- NAVBAR -->
+  <nav id="navbar" role="navigation" aria-label="Main navigation">
+    <a href="#hero" class="nav-logo">Kopi Ruang</a>
+    <ul class="nav-links">
+      <li><a href="#about">Tentang</a></li>
+      <li><a href="#menu">Menu</a></li>
+      <li><a href="#experience">Kenapa Kami</a></li>
+      <li><a href="#testimonials">Ulasan</a></li>
+    </ul>
+    <a href="#cta" class="nav-cta">Kunjungi Kami</a>
+  </nav>
+
+  <!-- HERO -->
+  <section id="hero" aria-label="Hero">
+    <div class="hero-deco hero-deco-1"></div>
+    <div class="hero-deco hero-deco-2"></div>
+    <div class="hero-deco hero-deco-3"></div>
+
+    <div class="hero-content">
+      <p class="hero-eyebrow">Specialty Coffee · Surabaya</p>
+
+      <!-- Inline SVG logo icon (matches brand arch + cup + leaf) -->
+      <div class="hero-logo-icon" aria-hidden="true">
+        <svg viewBox="0 0 110 130" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <!-- Arch -->
+          <path d="M15 115 L15 52 Q15 15 55 15 Q95 15 95 52 L95 115" stroke="#b99a6a" stroke-width="1.5" fill="none"/>
+          <line x1="8" y1="115" x2="102" y2="115" stroke="#b99a6a" stroke-width="1.5"/>
+          <!-- Cup -->
+          <path d="M32 82 Q32 96 55 96 Q78 96 78 82 L75 70 L35 70 Z" stroke="#b99a6a" stroke-width="1.2" fill="none"/>
+          <path d="M78 74 Q88 74 88 82 Q88 90 78 90" stroke="#b99a6a" stroke-width="1.2" fill="none"/>
+          <line x1="28" y1="70" x2="82" y2="70" stroke="#b99a6a" stroke-width="1.2"/>
+          <!-- Stem -->
+          <line x1="55" y1="70" x2="55" y2="48" stroke="#b99a6a" stroke-width="1.2"/>
+          <!-- Leaves -->
+          <path d="M55 48 Q42 40 40 28 Q52 30 55 42" stroke="#b99a6a" stroke-width="1.1" fill="none"/>
+          <path d="M55 48 Q68 40 70 28 Q58 30 55 42" stroke="#b99a6a" stroke-width="1.1" fill="none"/>
+          <path d="M55 38 Q44 30 42 18 Q54 22 55 34" stroke="#b99a6a" stroke-width="1.1" fill="none"/>
+          <path d="M55 38 Q66 30 68 18 Q56 22 55 34" stroke="#b99a6a" stroke-width="1.1" fill="none"/>
+        </svg>
+      </div>
+
+      <h1 class="hero-title">Kopi <em>Ruang</em></h1>
+      <p class="hero-sub">Specialty Shop</p>
+      <p class="hero-desc">Tempat di mana biji kopi lokal terbaik bertemu dengan suasana yang menginspirasi. Setiap tegukan adalah perjalanan rasa.</p>
+
+      <div class="hero-actions">
+        <a href="#menu" class="btn-primary">Jelajahi Menu</a>
+        <a href="#cta" class="btn-outline">Temukan Lokasi</a>
+      </div>
+    </div>
+
+    <div class="hero-scroll" aria-hidden="true">
+      <p>Scroll</p>
+      <span></span>
+    </div>
+  </section>
+
+  <!-- STATS -->
+  <div id="stats" role="complementary" aria-label="Statistik">
+    <div class="stat-item reveal">
+      <div class="stat-num">200+</div>
+      <div class="stat-label">Customer per Hari</div>
+    </div>
+    <div class="stat-item reveal reveal-delay-1">
+      <div class="stat-num">4.8★</div>
+      <div class="stat-label">Rating Google</div>
+    </div>
+    <div class="stat-item reveal reveal-delay-2">
+      <div class="stat-num">100%</div>
+      <div class="stat-label">Biji Kopi Lokal</div>
+    </div>
+    <div class="stat-item reveal reveal-delay-3">
+      <div class="stat-num">3+</div>
+      <div class="stat-label">Tahun Melayani</div>
+    </div>
+  </div>
+
+  <!-- ABOUT -->
+  <section id="about" aria-labelledby="about-title">
+    <div class="about-visual reveal">
+      <div class="about-card">
+        <p class="about-quote">"Kopi bukan sekadar minuman — ia adalah cara kami merayakan kekayaan bumi Indonesia, satu cangkir demi satu cangkir."</p>
+        <p class="about-quote-author">— Founder, Kopi Ruang</p>
+      </div>
+    </div>
+    <div class="about-text">
+      <p class="section-label reveal">Tentang Kami</p>
+      <h2 id="about-title" class="section-title reveal reveal-delay-1">Lebih dari sekadar<br><em>secangkir kopi</em></h2>
+      <div class="about-deco-line reveal reveal-delay-1"></div>
+      <p class="reveal reveal-delay-2">Kopi Ruang lahir dari kecintaan mendalam terhadap kopi nusantara. Kami percaya bahwa setiap biji kopi lokal menyimpan cerita — dari tanah Toraja, Aceh, Flores, hingga Java — dan tugas kami adalah menghadirkan cerita itu ke dalam cangkirmu.</p>
+      <p class="reveal reveal-delay-3">Di sini, kamu bukan hanya pelanggan. Kamu adalah bagian dari komunitas yang menghargai proses, cita rasa, dan momen kebersamaan. Nikmati WiFi cepat, kursi nyaman, dan barista yang siap membantumu menemukan kopi favoritmu.</p>
+      <div class="about-values reveal reveal-delay-4">
+        <span class="about-value">Kopi Lokal</span>
+        <span class="about-value">WiFi Cepat</span>
+        <span class="about-value">Halal</span>
+        <span class="about-value">Pet Friendly</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- MENU -->
+  <section id="menu" aria-labelledby="menu-title">
+    <p class="section-label reveal">Menu Pilihan</p>
+    <h2 id="menu-title" class="section-title reveal reveal-delay-1">Dibuat dengan <em>penuh perhatian</em></h2>
+    <p class="menu-desc reveal reveal-delay-2">Setiap sajian kami dirancang untuk memanjakan indera — dari aroma, rasa, hingga tampilan.</p>
+
+    <div class="menu-grid">
+      <div class="menu-card reveal">
+        <span class="menu-icon" aria-hidden="true">☕</span>
+        <p class="menu-cat">Espresso Based</p>
+        <h3 class="menu-name">Klasik & Kuat</h3>
+        <ul class="menu-items">
+          <li>Espresso Single / Double</li>
+          <li>Americano</li>
+          <li>Flat White</li>
+          <li>Cappuccino</li>
+          <li>Caffe Latte</li>
+          <li>Long Black</li>
+        </ul>
+      </div>
+      <div class="menu-card reveal reveal-delay-1">
+        <span class="menu-icon" aria-hidden="true">🫖</span>
+        <p class="menu-cat">Manual Brew</p>
+        <h3 class="menu-name">Presisi & Aromatik</h3>
+        <ul class="menu-items">
+          <li>V60 Pour Over</li>
+          <li>Chemex</li>
+          <li>AeroPress</li>
+          <li>Cold Brew 18hr</li>
+          <li>Siphon Coffee</li>
+          <li>French Press</li>
+        </ul>
+      </div>
+      <div class="menu-card reveal reveal-delay-2">
+        <span class="menu-icon" aria-hidden="true">✨</span>
+        <p class="menu-cat">Signature Drinks</p>
+        <h3 class="menu-name">Kreasi Kami</h3>
+        <ul class="menu-items">
+          <li>Ruang Series Latte</li>
+          <li>Brown Sugar Oat Milk</li>
+          <li>Salted Caramel Cold Brew</li>
+          <li>Pandan Coconut Latte</li>
+          <li>Gula Aren Espresso Tonic</li>
+          <li>Volcanic Iced Coffee</li>
+        </ul>
+      </div>
+      <div class="menu-card reveal reveal-delay-3" style="grid-column: 1 / -1;">
+        <span class="menu-icon" aria-hidden="true">🥐</span>
+        <p class="menu-cat">Homemade Pastries</p>
+        <h3 class="menu-name">Pendamping Sempurna</h3>
+        <div style="display:grid; grid-template-columns: repeat(3, 1fr); gap: 0.5rem 3rem; margin-top: 0.5rem;">
+          <ul class="menu-items">
+            <li>Croissant Butter</li>
+            <li>Pain au Chocolat</li>
+          </ul>
+          <ul class="menu-items">
+            <li>Banana Walnut Bread</li>
+            <li>Kouign-Amann</li>
+          </ul>
+          <ul class="menu-items">
+            <li>Canelé Bordeaux</li>
+            <li>Seasonal Tart</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- EXPERIENCE -->
+  <section id="experience" aria-labelledby="exp-title">
+    <div class="experience-inner">
+      <div class="exp-sticky">
+        <p class="section-label reveal">Kenapa Kopi Ruang</p>
+        <h2 id="exp-title" class="section-title reveal reveal-delay-1">Ruang yang<br><em>benar-benar</em><br>milikmu</h2>
+        <div class="about-deco-line reveal reveal-delay-2"></div>
+        <p style="font-size:0.88rem; color:var(--text-mid); line-height:1.9; font-weight:300;" class="reveal reveal-delay-2">Kami merancang setiap detail Kopi Ruang untuk mendukung produktivitas, kreativitas, dan momen santaimu.</p>
+      </div>
+
+      <div class="exp-features">
+        <div class="exp-feature reveal">
+          <span class="exp-num">01</span>
+          <div>
+            <h3 class="exp-title">Biji Kopi Lokal Premium</h3>
+            <p class="exp-text">Kami bekerja langsung dengan petani kopi dari Aceh, Toraja, Flores, dan Java. Setiap batch dipilih dengan teliti untuk memastikan profil rasa terbaik yang konsisten.</p>
+          </div>
+        </div>
+        <div class="exp-feature reveal reveal-delay-1">
+          <span class="exp-num">02</span>
+          <div>
+            <h3 class="exp-title">Suasana Cozy & Produktif</h3>
+            <p class="exp-text">Desain interior yang minimal namun hangat, pencahayaan yang pas, dan kursi ergonomis yang membuatmu betah berlama-lama — baik untuk meeting, nugas, maupun sekadar bersantai.</p>
+          </div>
+        </div>
+        <div class="exp-feature reveal reveal-delay-2">
+          <span class="exp-num">03</span>
+          <div>
+            <h3 class="exp-title">WiFi Super Cepat</h3>
+            <p class="exp-text">Koneksi fiber dedicated up to 100 Mbps tersebar merata di seluruh ruangan. Tidak perlu khawatir soal sinyal saat kamu sedang dalam deadline.</p>
+          </div>
+        </div>
+        <div class="exp-feature reveal reveal-delay-3">
+          <span class="exp-num">04</span>
+          <div>
+            <h3 class="exp-title">Barista Berpengalaman</h3>
+            <p class="exp-text">Tim barista kami terlatih secara profesional dan dengan senang hati akan membantumu mengeksplorasi dunia kopi — dari menu klasik hingga rekomendasi single origin terbaru.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TESTIMONIALS -->
+  <section id="testimonials" aria-labelledby="testi-title">
+    <p class="section-label reveal">Kata Mereka</p>
+    <h2 id="testi-title" class="section-title reveal reveal-delay-1" style="color: var(--gold-pale);">Cerita dari <em style="color:var(--gold-light)">pelanggan setia</em></h2>
+
+    <div class="testi-grid">
+      <div class="testi-card reveal">
+        <p class="testi-stars">★★★★★</p>
+        <p class="testi-text">"Kopi ruang tempat favorit saya untuk kerja remote. WiFi-nya cepat, kopinya enak, dan suasananya bikin fokus. Sudah langganan 2 tahun!"</p>
+        <p class="testi-author">Dinda R.</p>
+        <p class="testi-role">UI/UX Designer · Remote Worker</p>
+      </div>
+      <div class="testi-card reveal reveal-delay-1">
+        <p class="testi-stars">★★★★★</p>
+        <p class="testi-text">"V60 single origin Flores-nya luar biasa. Bisa merasakan nuansa floraly dan citrusy yang jarang saya temukan di tempat lain. Benar-benar specialty!"</p>
+        <p class="testi-author">Bram K.</p>
+        <p class="testi-role">Coffee Enthusiast</p>
+      </div>
+      <div class="testi-card reveal reveal-delay-2">
+        <p class="testi-stars">★★★★★</p>
+        <p class="testi-text">"Signature latte Pandan Coconut-nya beda dari yang lain. Sering bawa klien meeting di sini karena tempatnya proper tapi tetap santai."</p>
+        <p class="testi-author">Mega S.</p>
+        <p class="testi-role">Young Professional · Startup Founder</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section id="cta" aria-labelledby="cta-title">
+    <p class="section-label reveal">Ayo Datang</p>
+    <h2 id="cta-title" class="section-title reveal reveal-delay-1">Mulai harimu dengan<br><em>kopi yang tepat</em></h2>
+    <p class="cta-sub reveal reveal-delay-2">Buka setiap hari mulai pukul 07.00 — 22.00. Temukan kami dan rasakan sendiri perbedaannya.</p>
+    <div class="cta-buttons reveal reveal-delay-3">
+      <a href="https://maps.google.com" target="_blank" rel="noopener" class="btn-dark">📍 Lihat di Maps</a>
+      <a href="https://wa.me/6281234567890" target="_blank" rel="noopener" class="btn-ghost-dark">💬 Order via WhatsApp</a>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer role="contentinfo">
+    <div class="footer-brand">
+      <a href="#hero" class="nav-logo">Kopi Ruang</a>
+      <p class="footer-tagline">Specialty Shop</p>
+      <p class="footer-about">Menyajikan kopi lokal terbaik dengan suasana yang menginspirasi sejak 2021.</p>
+    </div>
+    <div class="footer-col">
+      <h4>Menu</h4>
+      <ul>
+        <li>Espresso Based</li>
+        <li>Manual Brew</li>
+        <li>Signature Drinks</li>
+        <li>Homemade Pastries</li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Info</h4>
+      <ul>
+        <li>Tentang Kami</li>
+        <li>Karir</li>
+        <li>Franchise</li>
+        <li>Blog Kopi</li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Kontak</h4>
+      <ul>
+        <li>Buka: 07.00 – 22.00</li>
+        <li>Setiap Hari</li>
+        <li><a href="https://instagram.com/kopiruang">@kopiruang</a></li>
+        <li><a href="mailto:hello@kopiruang.id">hello@kopiruang.id</a></li>
+      </ul>
+    </div>
+  </footer>
+  <div class="footer-bottom">
+    <p>© 2025 Kopi Ruang. All rights reserved.</p>
+    <p>Made with ♥ for coffee lovers</p>
+  </div>
+
+  <script>
+    // Navbar scroll effect
+    const navbar = document.getElementById('navbar');
+    window.addEventListener('scroll', () => {
+      navbar.classList.toggle('scrolled', window.scrollY > 60);
+    });
+
+    // Scroll reveal
+    const reveals = document.querySelectorAll('.reveal');
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+        }
+      });
+    }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+    reveals.forEach(el => observer.observe(el));
+  </script>
+
+</body>
+</html>
